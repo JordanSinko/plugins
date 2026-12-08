@@ -18,12 +18,18 @@ You are in T3 Code when the session lists `mcp__t3-code__` tools. T3 tools load 
 
 ## Models
 
-Call `orchestrator_capabilities` once per thread, before the first `delegate_task`. It lists each provider's `providerInstanceId`, its model ids, and its option ids.
+`Agent` reaches only its four aliases: `opus`, `sonnet`, `haiku`, and `fable`. `delegate_task` reaches every model in the T3 catalog, including non-Claude models that a provider routes, such as GPT or Qwen models behind the Claude provider. Call `orchestrator_capabilities` once per thread, before the first `delegate_task`. It lists each provider's `providerInstanceId`, its model ids, and its option ids. The list is short, so pass `search` with a family name, such as `gemini`, to find a model it leaves out.
 
 | Cursor | T3 Code |
 | --- | --- |
-| A `gemini-*` or other non-Claude slug | When an enabled provider offers that family, use `delegate_task` with `target.providerInstanceId` and `target.model`, and put the effort in `target.options`. Otherwise keep the Claude Code row and say that the provider is not available. |
+| A `gemini-*` or other non-Claude slug | `delegate_task` with a catalog model of that family. When the catalog has none, use a model whose vendor no other seat in the panel uses, and say which model you picked. Keep the Claude Code row only when no such vendor is left. |
+| A diverse panel, such as arena runners, interrogate reviewers, or the arena cross-judge | Give each seat a different vendor from the catalog. Run a Claude seat on `Agent` when its model is an `Agent` alias, and run every other seat on `delegate_task`. |
+| A role value in `pstack-models.md` that is a catalog model id, such as `claude-gpt-luna high` | `delegate_task` with that id as `target.model` and the last token as the effort. A value whose model is an `Agent` alias keeps the Claude Code row. |
 | A model on `delegate_task` | `target.model` takes a model id from `orchestrator_capabilities`, not an `Agent` alias such as `opus`. Put the effort in `target.options` as `{ "id": "effort", "value": "<effort>" }`. |
+
+## setup-pstack
+
+Follow the Claude Code setup-pstack section with one change. The detected models are the `Agent` aliases plus every catalog model that `orchestrator_capabilities` lists with an `effort` option. Write a catalog model as `<model id> <effort>`, such as `claude-gpt-luna high`.
 
 ## Tools
 
