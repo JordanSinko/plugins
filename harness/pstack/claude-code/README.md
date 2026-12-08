@@ -29,7 +29,7 @@ claude code leaves auto-update off for third-party marketplaces, so pstack stays
 
 claude code prefixes plugin commands and agents, so `/poteto-mode` is `/pstack:poteto-mode`. the [claude code adapter](./docs/harness/claude-code.md) maps every other cursor name. in claude code, `/pstack:setup-pstack` writes your model choices to `~/.claude/rules/pstack-models.md`, and a step that needs a cursor-only feature, such as bugbot or automations, is skipped with a one-line note.
 
-in t3 code, pstack installs the same way through its claude agent. the [t3 code adapter](./docs/harness/t3-code.md) maps the cursor features that claude code skips, such as automations, secret requests, and pr watches, to t3's own tools.
+in t3 code, pstack installs the same way through its claude agent. t3 sessions read the [t3 code adapter](./docs/harness/t3-code.md) instead of the claude code one. it maps every cursor name, and it runs the cursor features that claude code skips, such as automations, secret requests, and pr watches, on t3's own tools.
 
 claude code installs a generated copy of pstack, including this readme and the guide, from [`harness/pstack/`](https://github.com/cursor/plugins/tree/main/harness/pstack) at the repository root. after you change pstack, run `node scripts/generate-pstack-harness-trees.mjs` from the repository root and commit the result. ci fails while the generated copy is out of date.
 
