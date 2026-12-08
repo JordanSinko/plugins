@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # Show me your work
 
-In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code.
+In Claude Code, read [the Claude Code adapter](../../docs/harness/claude-code.md) once per session before you follow this skill. It maps the Cursor names in pstack skills to Claude Code. In T3 Code, also read [the T3 Code adapter](../../docs/harness/t3-code.md) after it.
 
 Keep one canonical log.
 
